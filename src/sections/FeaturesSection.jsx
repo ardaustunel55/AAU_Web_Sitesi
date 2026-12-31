@@ -1,30 +1,30 @@
 import {
-  ArchiveRestore,
-  Cpu,
-  Database,
-  Layers,
-  MonitorCog,
-  PackageCheck,
-  ShieldCheck,
-  SlidersHorizontal,
-  Terminal,
-  Trash2,
-  Wand2,
-} from 'lucide-react';
+  IconAdminDatabase,
+  IconAppInstaller,
+  IconAppearanceMonitor,
+  IconBackupVault,
+  IconCleanTrash,
+  IconHardwareCpu,
+  IconPostFormatWizard,
+  IconPrivacyShield,
+  IconProfileLayers,
+  IconSystemTuning,
+  IconWingetTerminal,
+} from '../components/FeatureIcons';
 import featuresData from '../data/features.json';
 
 const ICON_MAP = {
-  PackageCheck,
-  Wand2,
-  ShieldCheck,
-  SlidersHorizontal,
-  Layers,
-  Terminal,
-  Trash2,
-  ArchiveRestore,
-  Cpu,
-  Database,
-  MonitorCog,
+  PackageCheck: IconAppInstaller,
+  Wand2: IconPostFormatWizard,
+  ShieldCheck: IconPrivacyShield,
+  SlidersHorizontal: IconSystemTuning,
+  Layers: IconProfileLayers,
+  Terminal: IconWingetTerminal,
+  Trash2: IconCleanTrash,
+  ArchiveRestore: IconBackupVault,
+  Cpu: IconHardwareCpu,
+  Database: IconAdminDatabase,
+  MonitorCog: IconAppearanceMonitor,
 };
 
 export default function FeaturesSection({ lang, t }) {
@@ -42,7 +42,7 @@ export default function FeaturesSection({ lang, t }) {
 
         <div className="featured-grid">
           {featured.map((item, idx) => {
-            const Icon = ICON_MAP[item.icon] || PackageCheck;
+            const Icon = ICON_MAP[item.icon] || IconAppInstaller;
             const accentClass = item.accent && item.accent !== 'blue' ? `accent-${item.accent}` : '';
             const highlights = item.highlights?.[lang] || item.highlights?.tr || [];
 
@@ -54,7 +54,7 @@ export default function FeaturesSection({ lang, t }) {
                 <div>
                   <div className="featured-card-top">
                     <span className={`feature-icon-box ${accentClass}`} aria-hidden="true">
-                      <Icon size={22} />
+                      <Icon size={25} />
                     </span>
                     <span className="feature-tag">{item.tag?.[lang] || item.tag?.tr}</span>
                   </div>
@@ -85,12 +85,12 @@ export default function FeaturesSection({ lang, t }) {
 
         <div className="secondary-grid">
           {secondary.map((item) => {
-            const Icon = ICON_MAP[item.icon] || Terminal;
+            const Icon = ICON_MAP[item.icon] || IconWingetTerminal;
             const accentClass = item.accent ? `accent-${item.accent}` : '';
             return (
               <article key={item.id} className="secondary-card reveal">
                 <span className={`secondary-icon ${accentClass}`} aria-hidden="true">
-                  <Icon size={18} />
+                  <Icon size={22} />
                 </span>
                 <div>
                   <h4>{item.title?.[lang] || item.title?.tr}</h4>
