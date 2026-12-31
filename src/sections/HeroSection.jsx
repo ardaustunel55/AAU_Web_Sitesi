@@ -76,7 +76,7 @@ export default function HeroSection({ lang = 'tr', t, totalApps, onNavigate }) {
 
   const scrollToInstall = () => {
     const el = document.getElementById('install');
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
 
   return (
