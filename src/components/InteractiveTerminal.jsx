@@ -290,12 +290,12 @@ const MODULE_SIMULATIONS = {
   },
   '20': {
     tr: [
-      'AAU Kurulum Asistanı v2.0.0 • MIT Lisansı',
+      'AAU Kurulum Asistanı v2.1.0 • MIT Lisansı',
       'Geliştirici: Ali Arda Üstünel (Açık Kaynak)',
       'GitHub deposu ve dokümantasyon bağlı (Demo)',
     ],
     en: [
-      'AAU Setup Assistant v2.0.0 • MIT License',
+      'AAU Setup Assistant v2.1.0 • MIT License',
       'Developer: Ali Arda Üstünel (Open Source)',
       'GitHub repo & documentation linked (Demo)',
     ],

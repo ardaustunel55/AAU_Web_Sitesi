@@ -1,17 +1,17 @@
 {
-  "version": "2.0.0",
-  "date": "2026-11-27",
+  "version": "2.1.0",
+  "date": "2027-01-01",
   "summary": {
     "tr": [
-      "Format Sonrası Sihirbazı ([21]): Geri yükleme noktası, debloat, arayüz ve güç ayarlarını 5 adımda tamamlar.",
-      "Debloat & Gizlilik Merkezi ([22]): Gereksiz yerleşik uygulamaları kaldırır, telemetri ve reklam süreçlerini kapatır.",
-      "Direct URL kurulum desteği ve Office 365 ProPlus eklendi; WinGet ilerleme çubuğu düzeltildi.",
+      "Güvenli direct_url kurulum motoru: yalnızca HTTPS, 180 sn zaman aşımı, 2 GB limit, SHA-256 ve Authenticode doğrulaması.",
+      "Atomik güncelleme ve rollback (Start-AAU.ps1): staging doğrulaması, commit SHA sabitleme ve otomatik veri koruma.",
+      "Test-CatalogSchema katalog doğrulaması, AAU.cmd --no-admin desteği ve Pester testleri / GitHub Actions CI.",
       "Katalog 74 doğrulanmış uygulama ve 9 hazır kurulum profiliyle güncellendi."
     ],
     "en": [
-      "Post-Format Wizard ([21]): 5-step flow covering restore point, debloat, UI tweaks, and power plan.",
-      "Debloat & Privacy Center ([22]): Removes unwanted built-in apps and disables telemetry and ad tasks.",
-      "Added Direct URL install support and Office 365 ProPlus; fixed the WinGet progress bar.",
+      "Hardened direct_url installer: HTTPS-only, 180s timeout, 2 GB limit, SHA-256 & Authenticode verification.",
+      "Atomic update & rollback (Start-AAU.ps1): staging checks, commit SHA pinning, and automatic backup safety.",
+      "Added Test-CatalogSchema validation, AAU.cmd --no-admin flag, Pester tests, and GitHub Actions CI.",
       "Updated catalog to 74 verified apps and 9 preset setup profiles."
     ]
   },

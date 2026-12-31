@@ -16,16 +16,16 @@
       "closeMenu": "Menüyü kapat"
     },
     "hero": {
-      "eyebrow": "⚡ v2.0.0 · Windows 10 ve 11 · Ücretsiz & Açık Kaynak",
+      "eyebrow": "⚡ v2.1.0 · Windows 10 ve 11 · Ücretsiz & Açık Kaynak",
       "slogan": "Kurulumla sen uğraşma, AAU halletsin.",
       "subtitle": "Windows format sonrası programları tek tek indirip kurma derdine son. 74 doğrulanmış uygulamayı WinGet ile sessizce kur, gereksiz Windows uygulamalarını temizle ve sistem bakımını tek PowerShell aracından yönet.",
       "ctaGithub": "GitHub'da Gör",
       "ctaExplore": "Özellikleri İncele",
       "previewBtn": "Önizlemeyi Oynat",
-      "previewCaption": "🖥️ AAU Kurulum Asistanı v2.0.0 — Windows 10 & 11 PowerShell ana menüsü",
+      "previewCaption": "🖥️ AAU Kurulum Asistanı v2.1.0 — Windows 10 & 11 PowerShell ana menüsü",
       "previewModalTitle": "AAU Kurulum Asistanı — Hızlı Önizleme",
       "previewSlides": [
-        { "src": "images/screenshots/ana_menu.jpg", "label": "Güncel v2.0.0 Ana Menü (22 araç)" },
+        { "src": "images/screenshots/ana_menu.jpg", "label": "Güncel v2.1.0 Ana Menü (22 araç)" },
         { "src": "images/screenshots/acilis.jpg", "label": "Başlangıç & WinGet kontrolü" },
         { "src": "images/screenshots/yonetici_menu.jpg", "label": "Yönetici Paneli (katalog & loglar)" },
         { "src": "images/screenshots/yonetici_acilis.jpg", "label": "Yönetici Paneli açılışı" }
@@ -96,7 +96,7 @@
       },
       "sourceCodeBtn": "GitHub kaynak kodu",
       "licenseBtn": "MIT Lisansı",
-      "changelogTitle": "Sürüm notları (v2.0.0)",
+      "changelogTitle": "Sürüm notları (v2.1.0)",
       "changelogSubtitle": "Son sürümde eklenen başlıca yenilikler",
       "faqTitle": "Sık sorulan sorular",
       "faqSubtitle": "Kurulum, güvenlik ve uyumluluk hakkında kısa yanıtlar"
@@ -174,16 +174,16 @@
       "closeMenu": "Close menu"
     },
     "hero": {
-      "eyebrow": "⚡ v2.0.0 · Windows 10 & 11 · Free & Open Source",
+      "eyebrow": "⚡ v2.1.0 · Windows 10 & 11 · Free & Open Source",
       "slogan": "Skip the setup hassle. Let AAU handle it.",
       "subtitle": "Stop downloading Windows installers one by one after a format. Silently install 74 verified apps via WinGet, remove Windows bloat, and run maintenance from one open-source PowerShell assistant.",
       "ctaGithub": "View on GitHub",
       "ctaExplore": "Explore Features",
       "previewBtn": "Play Preview",
-      "previewCaption": "🖥️ AAU Setup Assistant v2.0.0 — Windows 10 & 11 PowerShell main menu",
+      "previewCaption": "🖥️ AAU Setup Assistant v2.1.0 — Windows 10 & 11 PowerShell main menu",
       "previewModalTitle": "AAU Setup Assistant — Quick Preview",
       "previewSlides": [
-        { "src": "images/screenshots/ana_menu.jpg", "label": "v2.0.0 Main Menu (22 tools)" },
+        { "src": "images/screenshots/ana_menu.jpg", "label": "v2.1.0 Main Menu (22 tools)" },
         { "src": "images/screenshots/acilis.jpg", "label": "Startup & WinGet check" },
         { "src": "images/screenshots/yonetici_menu.jpg", "label": "Admin Panel (catalog & logs)" },
         { "src": "images/screenshots/yonetici_acilis.jpg", "label": "Admin Panel startup" }
@@ -254,7 +254,7 @@
       },
       "sourceCodeBtn": "GitHub source code",
       "licenseBtn": "MIT License",
-      "changelogTitle": "Release notes (v2.0.0)",
+      "changelogTitle": "Release notes (v2.1.0)",
       "changelogSubtitle": "Highlights added in the latest version",
       "faqTitle": "Frequently asked questions",
       "faqSubtitle": "Quick answers on setup, safety, and compatibility"
