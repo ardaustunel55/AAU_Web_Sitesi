@@ -126,28 +126,34 @@
   animation: shimmerSlide 5.2s ease-in-out infinite;
 }
 
-/* #3 Full Two-Line Rotating Hero Headline (Clean White Tone — No Dots, No Color Gradient) */
-.hero-rotate-slide {
-  display: block;
-  min-height: 2.16em;
-  animation: heroSlideSwap 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.hero-rotate-top,
-.hero-rotate-bottom {
+/* #3 Smooth Fade + Gentle Slide on Second Line Only (Clean White Tone — No Dots) */
+.hero-title-static {
   display: block;
   color: var(--text-primary);
 }
 
-@keyframes heroSlideSwap {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.hero-rotate-slot {
+  display: block;
+  min-height: 1.15em;
+}
+
+.hero-rotate-text {
+  display: inline-block;
+  color: var(--text-primary);
+  will-change: transform, opacity;
+  transition:
+    opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-rotate-text.is-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.hero-rotate-text.is-out {
+  opacity: 0;
+  transform: translateY(-8px);
 }
 
 /* #15 Live Sheen on Primary CTA Buttons */
@@ -511,7 +517,6 @@
   .tab-panel .contact-action-card,
   .tab-panel .setup-step-item,
   .eyebrow.is-shimmer,
-  .hero-rotate-slide,
   .btn-sheen::after,
   .about-dev-photo::before,
   .about-dev-photo::after,
