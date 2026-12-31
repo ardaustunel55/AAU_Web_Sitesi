@@ -83,6 +83,225 @@ const CLEANUP_ITEMS = [
   { path: 'WinGet & Tarayici Onbellegi', size: '318 MB' },
 ];
 
+const MODULE_SIMULATIONS = {
+  '2': {
+    tr: [
+      'Kurulu programlar ve kayit defteri listeleniyor...',
+      'Artik dosya/regedit kayitlari tarandi (14 bulundu)',
+      'Toplu kaldirma kuyrugu hazir (Demo)',
+    ],
+    en: [
+      'Listing installed programs & registry entries...',
+      'Scanned leftover files & registry keys (14 found)',
+      'Batch uninstall queue ready (Demo)',
+    ],
+  },
+  '3': {
+    tr: [
+      'Windows servisleri ve baslangic ogeleri okunuyor...',
+      'Gereksiz baslangic kaydi tespit edildi (4 adet)',
+      'Gorev yoneticisi & servis optimizasyonu hazir',
+    ],
+    en: [
+      'Reading Windows services & startup items...',
+      'Detected 4 unnecessary startup entries',
+      'Service & startup optimization ready',
+    ],
+  },
+  '4': {
+    tr: [
+      'CPU: Intel Core i7 / AMD Ryzen • 64-bit',
+      'RAM: 16 GB DDR4/DDR5 • Durum: Saglikli',
+      'GPU & Anakart BIOS bilgisi okundu (Demo)',
+    ],
+    en: [
+      'CPU: Intel Core i7 / AMD Ryzen • 64-bit',
+      'RAM: 16 GB DDR4/DDR5 • Status: Healthy',
+      'GPU & motherboard BIOS info collected (Demo)',
+    ],
+  },
+  '6': {
+    tr: [
+      'WinGet kaynaklari guncelleniyor...',
+      '3 uygulama icin yeni surum bulundu',
+      'Windows Update kontrolu tamamlandi (Demo)',
+    ],
+    en: [
+      'Refreshing WinGet package sources...',
+      '3 application updates available',
+      'Windows Update check completed (Demo)',
+    ],
+  },
+  '7': {
+    tr: [
+      'Hizli arac kutusu yukleniyor (CMD, Regedit, Disk)...',
+      'Hosts dosyasi ve DNS kisayollari hazirlandi',
+      'Tek tikla yonetici kisayollari aktif (Demo)',
+    ],
+    en: [
+      'Loading quick toolbox (CMD, Regedit, Disk)...',
+      'Hosts file & DNS shortcuts prepared',
+      'One-click admin shortcuts ready (Demo)',
+    ],
+  },
+  '8': {
+    tr: [
+      'ipconfig /flushdns & Winsock kontrol ediliyor...',
+      'DNS gecikmesi olculdu: 14 ms (Cloudflare 1.1.1.1)',
+      'Ag adaptoru sifirlama ve hiz testi hazir (Demo)',
+    ],
+    en: [
+      'Checking ipconfig /flushdns & Winsock...',
+      'DNS latency measured: 14 ms (Cloudflare 1.1.1.1)',
+      'Network reset & speed test ready (Demo)',
+    ],
+  },
+  '9': {
+    tr: [
+      'Mevcut GPU & chipset suruculeri taraniyor...',
+      'NVIDIA / AMD / Intel resmi kaynaklari eslestirildi',
+      'Surucu yedekleme & guncelleme yardimcisi hazir',
+    ],
+    en: [
+      'Scanning current GPU & chipset drivers...',
+      'Matched official NVIDIA / AMD / Intel sources',
+      'Driver backup & update helper ready',
+    ],
+  },
+  '10': {
+    tr: [
+      'Sistem geri yukleme noktasi kontrol ediliyor...',
+      'Kritik klasor ve profil yedek listesi olusturuldu',
+      'Guvenli yedekleme & kurtarma hazir (Demo)',
+    ],
+    en: [
+      'Checking system restore points...',
+      'Built critical folder & profile backup list',
+      'Safe backup & recovery ready (Demo)',
+    ],
+  },
+  '11': {
+    tr: [
+      'Windows Defender gercek zamanli koruma: AKTIF',
+      'Guvenlik duvari profilleri (Domain/Public): OK',
+      'Dislama yoneticisi ve hizli tarama hazir (Demo)',
+    ],
+    en: [
+      'Windows Defender real-time protection: ACTIVE',
+      'Firewall profiles (Domain/Public): OK',
+      'Exclusion manager & quick scan ready (Demo)',
+    ],
+  },
+  '12': {
+    tr: [
+      'Guc plani: Dengeli → Nihai Performans hazir',
+      'Oyun modu & donanim hizlandirma kontrol edildi',
+      'Arka plan bellek optimizasyonu hazir (Demo)',
+    ],
+    en: [
+      'Power plan: Balanced → Ultimate Performance ready',
+      'Game Mode & hardware scheduling checked',
+      'Background memory optimization ready (Demo)',
+    ],
+  },
+  '13': {
+    tr: [
+      'Yerel kullanici hesaplari ve yetkiler okunuyor...',
+      'Yonetici (Admin) grup uyelikleri listelendi',
+      'Hesap yonetimi ve sifre politikasi hazir (Demo)',
+    ],
+    en: [
+      'Reading local user accounts & permissions...',
+      'Administrator group memberships listed',
+      'Account management & policy tools ready (Demo)',
+    ],
+  },
+  '14': {
+    tr: [
+      'SFC /scannow sistem dosyasi kontrolu (Onizleme)...',
+      'DISM bilesen deposu durumu: SAGLIKLI',
+      'Hata gunlugu & onarim araclari hazir (Demo)',
+    ],
+    en: [
+      'SFC /scannow system file check (Preview)...',
+      'DISM component store status: HEALTHY',
+      'Event logs & repair tools ready (Demo)',
+    ],
+  },
+  '15': {
+    tr: [
+      'Disk C: SSD • Bos alan analiz ediliyor...',
+      'Buyuk klasorler ve geri donusum kutusu tarandi',
+      'TRIM ve disk saglik raporu hazir (Demo)',
+    ],
+    en: [
+      'Disk C: SSD • Analyzing free space...',
+      'Scanned large folders & recycle bin',
+      'TRIM & disk health report ready (Demo)',
+    ],
+  },
+  '16': {
+    tr: [
+      'Karanlik tema, dosya uzantilari & gizli dosyalar...',
+      'Klasik sag tik menusu & gorev cubugu ayarlari',
+      'Windows gorunum ozellestirme hazir (Demo)',
+    ],
+    en: [
+      'Dark theme, file extensions & hidden files...',
+      'Classic context menu & taskbar tweaks',
+      'Windows appearance tweaks ready (Demo)',
+    ],
+  },
+  '17': {
+    tr: [
+      'logs/ ve reports/ klasorleri okunuyor...',
+      'Son kurulum oturumu: 18/18 uygulama basarili',
+      'Detayli islem raporu goruntuleme hazir (Demo)',
+    ],
+    en: [
+      'Reading logs/ and reports/ directories...',
+      'Last setup session: 18/18 apps succeeded',
+      'Detailed activity report viewer ready (Demo)',
+    ],
+  },
+  '18': {
+    tr: [
+      'Otomatik guncelleme & katalog kaynagi kontrol...',
+      'Dil, tema ve yedekleme yolu ayarlari yuklendi',
+      'Yonetici paneli (13 arac) erisime hazir (Demo)',
+    ],
+    en: [
+      'Checking auto-update & catalog source...',
+      'Loaded language, theme & backup path settings',
+      'Admin panel (13 tools) ready (Demo)',
+    ],
+  },
+  '19': {
+    tr: [
+      'Windows lisans durumu sorgulaniyor...',
+      'Office surum bilgisi kontrol edildi (Onizleme)',
+      'Lisans yonetim rehberi ve durum kontrolu hazir',
+    ],
+    en: [
+      'Querying Windows license status...',
+      'Office version info checked (Preview)',
+      'License status & guide ready (Demo)',
+    ],
+  },
+  '20': {
+    tr: [
+      'AAU Kurulum Asistani v2.0.0 • MIT Lisansi',
+      'Gelistirici: Ali Arda Ustunel (Acik Kaynak)',
+      'GitHub deposu ve dokumantasyon bagli (Demo)',
+    ],
+    en: [
+      'AAU Setup Assistant v2.0.0 • MIT License',
+      'Developer: Ali Arda Ustunel (Open Source)',
+      'GitHub repo & documentation linked (Demo)',
+    ],
+  },
+};
+
 const FEATURE_PREVIEW_PROFILES = profilesData.profiles.slice(0, 4);
 
 function InteractiveTerminal({ lang = 'tr' }) {
@@ -323,6 +542,48 @@ function InteractiveTerminal({ lang = 'tr' }) {
     ];
   }, []);
 
+  const runModuleSimulation = (item) => {
+    clearTimers();
+    const sim = MODULE_SIMULATIONS[item.id];
+    const steps = sim ? (isTr ? sim.tr : sim.en) : [];
+    setPreviewItem(item);
+    setView('installing');
+    setSelectedProfile({ name: `[${item.id.padStart(2, ' ')}] ${isTr ? item.label.tr : item.label.en}` });
+    setLogs([
+      {
+        type: 'info',
+        text: isTr
+          ? `[MODUL ${item.id}] "${item.label.tr}" simulasyonu baslatildi...`
+          : `[MODULE ${item.id}] Starting "${item.label.en}" simulation...`,
+      },
+    ]);
+    setProgress(0);
+    setDone(false);
+
+    steps.forEach((stepText, idx) => {
+      const id = setTimeout(() => {
+        setLogs((prev) => [...prev, { type: 'ok', text: `  [${idx + 1}/${steps.length}] ${stepText}` }]);
+        setProgress(Math.round(((idx + 1) / steps.length) * 100));
+      }, 360 * (idx + 1));
+      timersRef.current.push(id);
+    });
+
+    const endId = setTimeout(() => {
+      setDone(true);
+      setLogs((prev) => [
+        ...prev,
+        {
+          type: 'done',
+          text: isTr
+            ? '[DEMO] Onizleme tamamlandi — tam surum icin asagidaki komutu indirin!'
+            : '[DEMO] Preview complete — install the real app below for full access!',
+        },
+      ]);
+      triggerConfetti();
+    }, 360 * (steps.length + 1) + 100);
+    timersRef.current.push(endId);
+  };
+
   const openMenuOption = (rawId) => {
     const id = String(rawId).trim();
     setErrorMsg('');
@@ -357,9 +618,7 @@ function InteractiveTerminal({ lang = 'tr' }) {
 
     const found = allItems.find((x) => x.id === id);
     if (found) {
-      clearTimers();
-      setPreviewItem(found);
-      setView('preview');
+      runModuleSimulation(found);
       setInputVal('');
       return;
     }
