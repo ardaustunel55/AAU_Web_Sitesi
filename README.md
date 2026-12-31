@@ -10,10 +10,10 @@
 </p>
 
 <p align="center">
-  <a href="https://ardaustunel55.github.io/aau-web-site-2026/">
+  <a href="https://ardaustunel55.github.io/AAU_Web_Sitesi/">
     <img src="https://img.shields.io/badge/Canlı_Site-GitHub_Pages-00C853?style=for-the-badge&logo=githubpages&logoColor=white" alt="Canlı Site"/>
   </a>
-  <a href="https://github.com/ardaustunel55/aau-web-site-2026">
+  <a href="https://github.com/ardaustunel55/AAU_Web_Sitesi">
     <img src="https://img.shields.io/badge/GitHub-Web_Sitesi_Deposu-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Web"/>
   </a>
   <a href="https://github.com/ardaustunel55/AAU_Kurulum_Asistani">
@@ -47,7 +47,7 @@
 
 **React 19**, **Vite 6** ve modüler CSS ile koyu tema (dark mode) odaklı olarak tasarlanmıştır. **GitHub Actions** sayesinde yapılan her güncelleme otomatik olarak derlenir ve **GitHub Pages** üzerinde canlıya alınır.
 
-> **🚀 Canlı Adres:** [https://ardaustunel55.github.io/aau-web-site-2026/](https://ardaustunel55.github.io/aau-web-site-2026/)
+> **🚀 Canlı Adres:** [https://ardaustunel55.github.io/AAU_Web_Sitesi/](https://ardaustunel55.github.io/AAU_Web_Sitesi/)
 
 ### 🎯 Temel Amaçlar
 
@@ -125,10 +125,10 @@ Windows kullanıyorsanız proje klasöründeki **`START_LOCAL.bat`** dosyasına 
 
 ```powershell
 # Depoyu klonlayın
-git clone https://github.com/ardaustunel55/aau-web-site-2026.git
+git clone https://github.com/ardaustunel55/AAU_Web_Sitesi.git
 
 # Proje dizinine gidin
-cd aau-web-site-2026
+cd AAU_Web_Sitesi
 
 # Bağımlılıkları yükleyin
 npm install
@@ -152,7 +152,7 @@ npm run dev
 ## 🏗️ Mimari & Klasör Yapısı
 
 ```text
-aau-web-site-2026/
+AAU_Web_Sitesi/
 │
 ├── 📁 .github/
 │   └── workflows/
@@ -185,7 +185,7 @@ aau-web-site-2026/
 ├── index.html                      # HTML şablonu
 ├── START_LOCAL.bat                 # Tek tıkla yerel başlatıcı
 ├── STOP_LOCAL.bat                  # Yerel sunucu durdurucu
-├── vite.config.js                  # Vite yapılandırması (base: '/aau-web-site-2026/')
+├── vite.config.js                  # Vite yapılandırması (base: '/AAU_Web_Sitesi/')
 ├── wrangler.jsonc                  # Opsiyonel Cloudflare yapılandırması
 ├── package.json                    # Proje bağımlılıkları ve betikler
 └── README.md                       # Bu dosya
@@ -219,7 +219,7 @@ Proje **GitHub Actions** ile tam otomatik olarak yayınlanacak şekilde yapılan
 1. `main` dalına yapılan her `push` işleminde `.github/workflows/deploy.yml` tetiklenir.
 2. Proje `npm run build` ile derlenir.
 3. Üretilen `dist/` klasörü otomatik olarak **GitHub Pages**'e gönderilir.
-4. Güncel site birkaç dakika içinde [ardaustunel55.github.io/aau-web-site-2026](https://ardaustunel55.github.io/aau-web-site-2026/) adresinde yayına alınır.
+4. Güncel site birkaç dakika içinde [ardaustunel55.github.io/AAU_Web_Sitesi](https://ardaustunel55.github.io/AAU_Web_Sitesi/) adresinde yayına alınır.
 
 ---
 
@@ -273,7 +273,7 @@ Proje **GitHub Actions** ile tam otomatik olarak yayınlanacak şekilde yapılan
 
 Projeyi faydalı bulduysanız destek olmak için:
 - ⭐ GitHub üzerinden depoya **Star (Yıldız)** verebilirsiniz.
-- 🌐 Web sitemizi ziyaret edebilirsiniz: **[ardaustunel55.github.io/aau-web-site-2026](https://ardaustunel55.github.io/aau-web-site-2026/)**
+- 🌐 Web sitemizi ziyaret edebilirsiniz: **[ardaustunel55.github.io/AAU_Web_Sitesi](https://ardaustunel55.github.io/AAU_Web_Sitesi/)**
 - 📸 Duyurular ve yeni sürümler için **[@aaukurulumasistani](https://www.instagram.com/aaukurulumasistani)** Instagram hesabımızı takip edebilirsiniz!
 
 ---
