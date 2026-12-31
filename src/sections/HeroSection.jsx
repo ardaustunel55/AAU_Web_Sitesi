@@ -13,15 +13,15 @@ export default function HeroSection({ lang = 'tr', t, totalApps, onNavigate }) {
   const rotatingPhrases = isTr
     ? [
         'AAU halletsin.',
-        `${totalApps} uygulama tek tıkta.`,
-        `${statsData.presetProfiles} hazır kurulum profili.`,
+        `${totalApps} uygulama hazır.`,
+        `${statsData.presetProfiles} hazır profil.`,
         'tek komutla kur.',
       ]
     : [
         'Let AAU handle it.',
-        `${totalApps} apps in one queue.`,
+        `${totalApps} apps ready.`,
         `${statsData.presetProfiles} preset profiles.`,
-        'One-line install.',
+        'one-line install.',
       ];
 
   const [phraseIdx, setPhraseIdx] = useState(0);

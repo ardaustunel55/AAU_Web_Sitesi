@@ -135,15 +135,26 @@
 .hero-rotate-slot {
   display: block;
   min-height: 1.15em;
+  overflow: hidden;
 }
 
 .hero-rotate-text {
   display: inline-block;
   color: var(--text-primary);
+  white-space: nowrap;
   will-change: transform, opacity;
   transition:
     opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (max-width: 680px) {
+  .hero-rotate-slot {
+    min-height: 2.25em;
+  }
+  .hero-rotate-text {
+    white-space: normal;
+  }
 }
 
 .hero-rotate-text.is-in {
