@@ -1,0 +1,479 @@
+/* =====================================================================
+   AAU Lightweight Motion & Micro-Interaction Layer
+   Features: #3 Rotating Text · #8 Avatar Ripple · #9 Card Fan ·
+             #13 Text Reveal · #14 Shimmer Text · #15 Live Button Sheen ·
+             #16 Dropdown Button Menu · #18 Star Button · #19 Accordion Arrow
+   All animations are GPU-friendly (transform/opacity/background-position)
+   and respect prefers-reduced-motion.
+   ===================================================================== */
+
+/* #13 Text Reveal — smooth upward entrance on load & tab switches */
+@keyframes motionRiseIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.motion-rise {
+  animation: motionRiseIn 0.56s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.motion-delay-1 { animation-delay: 0.06s; }
+.motion-delay-2 { animation-delay: 0.14s; }
+.motion-delay-3 { animation-delay: 0.22s; }
+.motion-delay-4 { animation-delay: 0.3s; }
+
+.tab-panel .section-header,
+.tab-panel .about-dev-banner {
+  animation: motionRiseIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* #14 Shimmer Text — subtle diagonal highlight across eyebrow & accent phrase */
+@keyframes shimmerSlide {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.eyebrow.is-shimmer {
+  background: linear-gradient(
+    110deg,
+    rgba(158, 197, 254, 0.85) 35%,
+    #f8fafc 50%,
+    rgba(158, 197, 254, 0.85) 65%
+  );
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerSlide 5.2s ease-in-out infinite;
+}
+
+/* #3 Rotating / Sliding Hero Headline Phrase */
+.hero-rotate-slot {
+  display: inline-block;
+  position: relative;
+  min-height: 1.12em;
+  vertical-align: bottom;
+}
+
+.hero-rotate-word {
+  display: inline-block;
+  background: linear-gradient(
+    105deg,
+    #7ab0ff 0%,
+    #e2efff 45%,
+    #5ed39f 72%,
+    #7ab0ff 100%
+  );
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation:
+    heroWordSlideIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) both,
+    shimmerSlide 6s ease-in-out infinite;
+}
+
+@keyframes heroWordSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-rotate-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 10px;
+  vertical-align: middle;
+}
+
+.hero-rotate-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(226, 232, 240, 0.25);
+  transition: width 0.28s ease, background-color 0.28s ease;
+}
+
+.hero-rotate-dot.is-active {
+  width: 16px;
+  background: var(--accent);
+}
+
+/* #15 Live Sheen on Primary CTA Button */
+.btn-sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.32) 48%,
+    transparent 74%
+  );
+  transform: translateX(-140%);
+  animation: btnSheenSweep 4.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+@keyframes btnSheenSweep {
+  0%, 62% { transform: translateX(-140%); }
+  100% { transform: translateX(140%); }
+}
+
+.btn-sheen > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* #16 Dropdown Quick-Install Menu */
+.install-menu-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.install-menu-chevron {
+  transition: transform 0.22s ease;
+}
+
+.install-menu-wrap.is-open .install-menu-chevron {
+  transform: rotate(180deg);
+}
+
+.install-menu-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 248px;
+  padding: 6px;
+  border-radius: 12px;
+  background: rgba(12, 20, 38, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  box-shadow: 0 18px 40px rgba(4, 8, 18, 0.58);
+  z-index: 60;
+  animation: menuPopIn 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: top left;
+}
+
+@keyframes menuPopIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.install-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 11px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+
+.install-menu-item:hover {
+  background: rgba(91, 155, 248, 0.16);
+  color: #ffffff;
+}
+
+.install-menu-item small {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+.install-menu-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: rgba(91, 155, 248, 0.14);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.install-menu-item.is-success .install-menu-icon {
+  background: rgba(94, 211, 159, 0.18);
+  color: var(--status-ok);
+}
+
+/* #18 Animated GitHub Star Button */
+.btn-star {
+  gap: 7px;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.18s ease;
+}
+
+.btn-star:hover {
+  border-color: rgba(244, 193, 106, 0.62);
+  background: rgba(244, 193, 106, 0.1);
+}
+
+.btn-star .star-icon {
+  color: #f4c16a;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), fill 0.2s ease;
+}
+
+.btn-star:hover .star-icon {
+  transform: scale(1.22) rotate(14deg);
+  fill: #f4c16a;
+}
+
+.btn-star.is-starred .star-icon {
+  fill: #f4c16a;
+  animation: starPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes starPop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.42) rotate(18deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+/* #8 Developer Avatar Ripple in AboutSection */
+.about-dev-photo {
+  position: relative;
+  overflow: visible !important;
+}
+
+.about-dev-photo img,
+.about-dev-photo > span {
+  position: relative;
+  z-index: 2;
+  border-radius: 50%;
+}
+
+.about-dev-photo::before,
+.about-dev-photo::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(91, 155, 248, 0.45);
+  pointer-events: none;
+  z-index: 1;
+  animation: avatarRipple 3.2s ease-out infinite;
+}
+
+.about-dev-photo::after {
+  animation-delay: 1.6s;
+}
+
+@keyframes avatarRipple {
+  0% {
+    opacity: 0.65;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.36);
+  }
+}
+
+/* #9 Screenshot Card Fan in FeaturesSection */
+.screenshot-fan-wrap {
+  margin-top: 56px;
+  text-align: center;
+}
+
+.screenshot-fan-header {
+  margin-bottom: 24px;
+}
+
+.screenshot-fan-header h3 {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.screenshot-fan-header p {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.screenshot-fan {
+  position: relative;
+  max-width: 780px;
+  height: 290px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fan-card {
+  position: absolute;
+  width: min(360px, 76vw);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(248, 250, 252, 0.16);
+  background: #0b1222;
+  box-shadow: 0 20px 44px rgba(4, 8, 18, 0.55);
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, border-color 0.25s ease;
+  cursor: pointer;
+}
+
+.fan-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.fan-card-label {
+  display: block;
+  padding: 7px 12px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: rgba(10, 17, 34, 0.96);
+  border-top: 1px solid rgba(248, 250, 252, 0.08);
+  text-align: center;
+}
+
+.fan-card-0 {
+  transform: translateX(-115px) translateY(14px) rotate(-8deg) scale(0.92);
+  z-index: 1;
+}
+
+.fan-card-1 {
+  transform: translateX(0) translateY(0) rotate(0deg) scale(1);
+  z-index: 3;
+}
+
+.fan-card-2 {
+  transform: translateX(115px) translateY(14px) rotate(8deg) scale(0.92);
+  z-index: 2;
+}
+
+.screenshot-fan:hover .fan-card-0,
+.screenshot-fan.is-spread .fan-card-0 {
+  transform: translateX(-200px) translateY(10px) rotate(-11deg) scale(0.94);
+}
+
+.screenshot-fan:hover .fan-card-2,
+.screenshot-fan.is-spread .fan-card-2 {
+  transform: translateX(200px) translateY(10px) rotate(11deg) scale(0.94);
+}
+
+.fan-card:hover {
+  z-index: 5 !important;
+  border-color: rgba(91, 155, 248, 0.55);
+}
+
+.screenshot-fan .fan-card-0:hover {
+  transform: translateX(-205px) translateY(-6px) rotate(-3deg) scale(1.02);
+}
+
+.screenshot-fan .fan-card-1:hover {
+  transform: translateY(-8px) scale(1.04);
+}
+
+.screenshot-fan .fan-card-2:hover {
+  transform: translateX(205px) translateY(-6px) rotate(3deg) scale(1.02);
+}
+
+@media (max-width: 720px) {
+  .screenshot-fan {
+    height: auto;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .fan-card,
+  .fan-card-0,
+  .fan-card-1,
+  .fan-card-2,
+  .screenshot-fan:hover .fan-card-0,
+  .screenshot-fan:hover .fan-card-2 {
+    position: relative;
+    width: 100%;
+    transform: none !important;
+  }
+}
+
+/* #19 Smooth Accordion Arrow & Body Reveal */
+.disclosure-chevron {
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.disclosure-card.is-open .disclosure-chevron,
+.faq-card.is-open .disclosure-chevron {
+  transform: rotate(180deg);
+}
+
+.faq-answer,
+.changelog-list {
+  animation: accordionReveal 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes accordionReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Accessibility: respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .motion-rise,
+  .tab-panel .section-header,
+  .tab-panel .about-dev-banner,
+  .eyebrow.is-shimmer,
+  .hero-rotate-word,
+  .btn-sheen::after,
+  .about-dev-photo::before,
+  .about-dev-photo::after,
+  .install-menu-popover,
+  .faq-answer,
+  .changelog-list,
+  .btn-star.is-starred .star-icon {
+    animation: none !important;
+  }
+  .eyebrow.is-shimmer,
+  .hero-rotate-word {
+    background: none;
+    color: var(--accent-ice);
+  }
+}

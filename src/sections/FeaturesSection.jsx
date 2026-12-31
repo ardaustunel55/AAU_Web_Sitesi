@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import {
   IconAdminDatabase,
   IconAppInstaller,
@@ -30,6 +31,22 @@ const ICON_MAP = {
 export default function FeaturesSection({ lang, t }) {
   const featured = Array.isArray(featuresData?.featured) ? featuresData.featured : [];
   const secondary = Array.isArray(featuresData?.secondary) ? featuresData.secondary : [];
+  const [fanSpread, setFanSpread] = useState(false);
+
+  const fanCards = [
+    {
+      src: `${import.meta.env.BASE_URL}images/screenshots/acilis.jpg`,
+      label: lang === 'tr' ? 'Açılış & WinGet Kontrolü' : 'Startup & WinGet Check',
+    },
+    {
+      src: `${import.meta.env.BASE_URL}images/screenshots/ana_menu.jpg`,
+      label: lang === 'tr' ? 'Ana Menü (22 Araç)' : 'Main Menu (22 Tools)',
+    },
+    {
+      src: `${import.meta.env.BASE_URL}images/screenshots/yonetici_menu.jpg`,
+      label: lang === 'tr' ? 'Yönetici Paneli (13 Araç)' : 'Admin Panel (13 Tools)',
+    },
+  ];
 
   return (
     <section id="features" className="section section-alt">
@@ -99,6 +116,38 @@ export default function FeaturesSection({ lang, t }) {
               </article>
             );
           })}
+        </div>
+
+        {/* #9 Interactive Screenshot Card Fan */}
+        <div className="screenshot-fan-wrap">
+          <div className="screenshot-fan-header">
+            <h3>{lang === 'tr' ? 'Uygulamadan gerçek ekran görüntüleri' : 'Real app screenshots'}</h3>
+            <p>
+              {lang === 'tr'
+                ? 'Kartları açmak için üzerine gelin veya dokunun.'
+                : 'Hover or tap to fan out the screens.'}
+            </p>
+          </div>
+          <div
+            className={`screenshot-fan ${fanSpread ? 'is-spread' : ''}`}
+            onClick={() => setFanSpread((prev) => !prev)}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                setFanSpread((prev) => !prev);
+              }
+            }}
+            aria-label={lang === 'tr' ? 'Ekran görüntüleri yelpazesini aç' : 'Toggle screenshot fan'}
+          >
+            {fanCards.map((card, idx) => (
+              <figure key={card.src} className={`fan-card fan-card-${idx}`}>
+                <img src={card.src} alt={card.label} loading="lazy" width="640" height="440" />
+                <figcaption className="fan-card-label">{card.label}</figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </div>
     </section>
