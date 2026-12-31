@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { ArrowRight, Github } from 'lucide-react';
+import InteractiveTerminal from '../components/InteractiveTerminal';
 import siteInfo from '../data/site-info.json';
 import statsData from '../data/statistics.json';
 import { sanitizeExternalUrl } from '../utils/urlSecurity';
 
-export default function HeroSection({ t, totalApps, onNavigate }) {
+export default function HeroSection({ lang = 'tr', t, totalApps, onNavigate }) {
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
 
   const handleMouseMove = (e) => {
@@ -70,27 +71,12 @@ export default function HeroSection({ t, totalApps, onNavigate }) {
               transform: `perspective(1100px) rotateY(${tilt.x}deg) rotateX(${tilt.y}deg)`,
             }}
           >
-            <div className="app-window">
-              <div className="app-window-bar">
-                <div className="window-dots" aria-hidden="true">
-                  <span />
-                  <span />
-                  <span />
-                </div>
-                <span className="window-title">AAU Kurulum Asistani — v{siteInfo.version}</span>
-                <span style={{ width: '36px' }} aria-hidden="true" />
-              </div>
-              <div className="app-window-body">
-                <img
-                  src={`${import.meta.env.BASE_URL}images/screenshots/ana_menu.jpg`}
-                  alt={t.hero.previewCaption}
-                  width="808"
-                  height="640"
-                  fetchPriority="high"
-                />
-              </div>
-            </div>
-            <p className="hero-preview-caption">{t.hero.previewCaption}</p>
+            <InteractiveTerminal lang={lang} />
+            <p className="hero-preview-caption">
+              {lang === 'tr'
+                ? 'Gerçek arayüzün etkileşimli simülasyonu — menüye tıklayın veya [1], [5], [21], [22] yazıp deneyin.'
+                : 'Interactive simulation of the real UI — click a menu item or type [1], [5], [21], [22] to try it.'}
+            </p>
           </div>
         </div>
       </div>

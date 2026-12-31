@@ -125,7 +125,7 @@ export default function App() {
       default:
         return (
           <>
-            <HeroSection t={t} totalApps={totalApps} onNavigate={handleSelectTab} />
+            <HeroSection lang={lang} t={t} totalApps={totalApps} onNavigate={handleSelectTab} />
             <InstallAndRequirementsSection t={t} totalApps={totalApps} />
             <SocialFollowBanner t={t} />
           </>
