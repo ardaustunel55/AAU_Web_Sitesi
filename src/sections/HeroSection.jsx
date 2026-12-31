@@ -19,18 +19,18 @@ export default function HeroSection({ lang = 'tr', t, totalApps, onNavigate }) {
   const rafRef = useRef(null);
   const menuRef = useRef(null);
 
-  const rotatingPhrases = isTr
+  const rotatingSlides = isTr
     ? [
-        'AAU halletsin.',
-        `${totalApps} uygulama tek tıkta.`,
-        `${statsData.presetProfiles} hazır kurulum profili.`,
-        'tek komutla kur.',
+        { top: 'Kurulumla sen uğraşma,', bottom: 'AAU halletsin.' },
+        { top: 'Format sonrası tek tek değil,', bottom: `${totalApps} uygulama tek tıkta.` },
+        { top: 'Tek tek seçmeye son,', bottom: `${statsData.presetProfiles} hazır kurulum profili.` },
+        { top: 'Hızlı, temiz ve güvenli,', bottom: 'tek komutla kur.' },
       ]
     : [
-        'Let AAU handle it.',
-        `${totalApps} apps in one queue.`,
-        `${statsData.presetProfiles} preset profiles.`,
-        'One-line install.',
+        { top: 'Skip the setup hassle.', bottom: 'Let AAU handle it.' },
+        { top: 'No manual downloads.', bottom: `${totalApps} apps in one queue.` },
+        { top: 'Pick once, deploy all.', bottom: `${statsData.presetProfiles} preset profiles.` },
+        { top: 'Fast, clean, open source.', bottom: 'One-line install.' },
       ];
 
   const [phraseIdx, setPhraseIdx] = useState(0);
@@ -38,14 +38,14 @@ export default function HeroSection({ lang = 'tr', t, totalApps, onNavigate }) {
   const [copied, setCopied] = useState(false);
   const [starred, setStarred] = useState(false);
 
-  // #3 Smooth rotating headline text
+  // #3 Smooth rotating full two-line headline
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
     const id = window.setInterval(() => {
-      setPhraseIdx((prev) => (prev + 1) % rotatingPhrases.length);
-    }, 3100);
+      setPhraseIdx((prev) => (prev + 1) % rotatingSlides.length);
+    }, 3400);
     return () => window.clearInterval(id);
-  }, [rotatingPhrases.length]);
+  }, [rotatingSlides.length]);
 
   // Close dropdown menu on outside click / Escape
   useEffect(() => {
@@ -125,22 +125,11 @@ export default function HeroSection({ lang = 'tr', t, totalApps, onNavigate }) {
             {/* #13 Text reveal + #14 Shimmer eyebrow */}
             <span className="eyebrow is-shimmer motion-rise">{t.hero.eyebrow}</span>
 
-            {/* #3 Rotating sliding headline */}
+            {/* #3 Rotating full headline (clean white tone, no dots) */}
             <h1 className="hero-title motion-rise motion-delay-1">
-              {isTr ? 'Kurulumla sen uğraşma,' : 'Skip the setup hassle.'}
-              <br />
-              <span className="hero-rotate-slot">
-                <span key={`${lang}-${phraseIdx}`} className="hero-rotate-word">
-                  {rotatingPhrases[phraseIdx]}
-                </span>
-              </span>
-              <span className="hero-rotate-dots" aria-hidden="true">
-                {rotatingPhrases.map((phrase, idx) => (
-                  <span
-                    key={phrase}
-                    className={`hero-rotate-dot ${idx === phraseIdx ? 'is-active' : ''}`}
-                  />
-                ))}
+              <span key={`${lang}-${phraseIdx}`} className="hero-rotate-slide">
+                <span className="hero-rotate-top">{rotatingSlides[phraseIdx].top}</span>
+                <span className="hero-rotate-bottom">{rotatingSlides[phraseIdx].bottom}</span>
               </span>
             </h1>
 

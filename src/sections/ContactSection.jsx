@@ -346,7 +346,7 @@ export default function ContactSection({ t }) {
             <div className="form-footer-row">
               <button
                 type="submit"
-                className="btn btn-primary"
+                className="btn btn-primary btn-sheen"
                 disabled={status === 'sending' || cooldownLeft > 0}
               >
                 <Send size={15} aria-hidden="true" />

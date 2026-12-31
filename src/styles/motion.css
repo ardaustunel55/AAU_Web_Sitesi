@@ -1,8 +1,5 @@
 /* =====================================================================
    AAU Lightweight Motion & Micro-Interaction Layer
-   Features: #3 Rotating Text · #8 Avatar Ripple · #9 Card Fan ·
-             #13 Text Reveal · #14 Shimmer Text · #15 Live Button Sheen ·
-             #16 Dropdown Button Menu · #18 Star Button · #19 Accordion Arrow
    All animations are GPU-friendly (transform/opacity/background-position)
    and respect prefers-reduced-motion.
    ===================================================================== */
@@ -28,12 +25,88 @@
 .motion-delay-3 { animation-delay: 0.22s; }
 .motion-delay-4 { animation-delay: 0.3s; }
 
+/* Bring ALL pages to life on tab switch with staggered entrance */
 .tab-panel .section-header,
-.tab-panel .about-dev-banner {
+.tab-panel .about-dev-banner,
+.tab-panel .install-header {
+  animation: motionRiseIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.tab-panel .featured-card,
+.tab-panel .secondary-card,
+.tab-panel .about-panel,
+.tab-panel .about-fact-tile,
+.tab-panel .disclosure-card,
+.tab-panel .faq-card,
+.tab-panel .contact-v2-form,
+.tab-panel .contact-v2-aside,
+.tab-panel .contact-action-card,
+.tab-panel .setup-step-item {
   animation: motionRiseIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* #14 Shimmer Text — subtle diagonal highlight across eyebrow & accent phrase */
+.tab-panel .featured-card:nth-child(1),
+.tab-panel .secondary-card:nth-child(1),
+.tab-panel .about-fact-tile:nth-child(1),
+.tab-panel .faq-card:nth-child(1),
+.tab-panel .setup-step-item:nth-child(1) { animation-delay: 0.05s; }
+
+.tab-panel .featured-card:nth-child(2),
+.tab-panel .secondary-card:nth-child(2),
+.tab-panel .about-fact-tile:nth-child(2),
+.tab-panel .faq-card:nth-child(2),
+.tab-panel .setup-step-item:nth-child(2) { animation-delay: 0.11s; }
+
+.tab-panel .featured-card:nth-child(3),
+.tab-panel .secondary-card:nth-child(3),
+.tab-panel .about-fact-tile:nth-child(3),
+.tab-panel .faq-card:nth-child(3),
+.tab-panel .setup-step-item:nth-child(3) { animation-delay: 0.17s; }
+
+.tab-panel .featured-card:nth-child(4),
+.tab-panel .secondary-card:nth-child(4),
+.tab-panel .about-fact-tile:nth-child(4),
+.tab-panel .faq-card:nth-child(4) { animation-delay: 0.23s; }
+
+.tab-panel .featured-card:nth-child(5),
+.tab-panel .secondary-card:nth-child(5) { animation-delay: 0.28s; }
+.tab-panel .secondary-card:nth-child(6) { animation-delay: 0.33s; }
+
+.tab-panel .about-panel:nth-child(1) { animation-delay: 0.08s; }
+.tab-panel .about-panel:nth-child(2) { animation-delay: 0.15s; }
+.tab-panel .contact-v2-form { animation-delay: 0.06s; }
+.tab-panel .contact-v2-aside { animation-delay: 0.14s; }
+
+/* Subtle lively hover lifts across all pages */
+.featured-card,
+.secondary-card,
+.about-panel,
+.about-fact-tile,
+.contact-action-card,
+.faq-card,
+.disclosure-card {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, background-color 0.22s ease;
+}
+
+.featured-card:hover,
+.secondary-card:hover,
+.about-fact-tile:hover,
+.contact-action-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(248, 250, 252, 0.24);
+}
+
+.featured-card:hover .feature-icon-box,
+.secondary-card:hover .secondary-icon {
+  transform: scale(1.06);
+}
+
+.feature-icon-box,
+.secondary-icon {
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* #14 Subtle Shimmer Text on Eyebrow Badges (clean white tone) */
 @keyframes shimmerSlide {
   0% { background-position: 200% 0; }
   100% { background-position: -200% 0; }
@@ -42,9 +115,9 @@
 .eyebrow.is-shimmer {
   background: linear-gradient(
     110deg,
-    rgba(158, 197, 254, 0.85) 35%,
-    #f8fafc 50%,
-    rgba(158, 197, 254, 0.85) 65%
+    rgba(226, 232, 240, 0.82) 34%,
+    #ffffff 50%,
+    rgba(226, 232, 240, 0.82) 66%
   );
   background-size: 260% 100%;
   -webkit-background-clip: text;
@@ -53,36 +126,23 @@
   animation: shimmerSlide 5.2s ease-in-out infinite;
 }
 
-/* #3 Rotating / Sliding Hero Headline Phrase */
-.hero-rotate-slot {
-  display: inline-block;
-  position: relative;
-  min-height: 1.12em;
-  vertical-align: bottom;
+/* #3 Full Two-Line Rotating Hero Headline (Clean White Tone — No Dots, No Color Gradient) */
+.hero-rotate-slide {
+  display: block;
+  min-height: 2.16em;
+  animation: heroSlideSwap 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.hero-rotate-word {
-  display: inline-block;
-  background: linear-gradient(
-    105deg,
-    #7ab0ff 0%,
-    #e2efff 45%,
-    #5ed39f 72%,
-    #7ab0ff 100%
-  );
-  background-size: 240% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation:
-    heroWordSlideIn 0.52s cubic-bezier(0.22, 1, 0.36, 1) both,
-    shimmerSlide 6s ease-in-out infinite;
+.hero-rotate-top,
+.hero-rotate-bottom {
+  display: block;
+  color: var(--text-primary);
 }
 
-@keyframes heroWordSlideIn {
+@keyframes heroSlideSwap {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -90,28 +150,7 @@
   }
 }
 
-.hero-rotate-dots {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  margin-left: 10px;
-  vertical-align: middle;
-}
-
-.hero-rotate-dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 999px;
-  background: rgba(226, 232, 240, 0.25);
-  transition: width 0.28s ease, background-color 0.28s ease;
-}
-
-.hero-rotate-dot.is-active {
-  width: 16px;
-  background: var(--accent);
-}
-
-/* #15 Live Sheen on Primary CTA Button */
+/* #15 Live Sheen on Primary CTA Buttons */
 .btn-sheen {
   position: relative;
   overflow: hidden;
@@ -125,11 +164,11 @@
   background: linear-gradient(
     115deg,
     transparent 20%,
-    rgba(255, 255, 255, 0.32) 48%,
+    rgba(255, 255, 255, 0.3) 48%,
     transparent 74%
   );
   transform: translateX(-140%);
-  animation: btnSheenSweep 4.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation: btnSheenSweep 4.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
   pointer-events: none;
   z-index: 1;
 }
@@ -460,8 +499,19 @@
   .motion-rise,
   .tab-panel .section-header,
   .tab-panel .about-dev-banner,
+  .tab-panel .install-header,
+  .tab-panel .featured-card,
+  .tab-panel .secondary-card,
+  .tab-panel .about-panel,
+  .tab-panel .about-fact-tile,
+  .tab-panel .disclosure-card,
+  .tab-panel .faq-card,
+  .tab-panel .contact-v2-form,
+  .tab-panel .contact-v2-aside,
+  .tab-panel .contact-action-card,
+  .tab-panel .setup-step-item,
   .eyebrow.is-shimmer,
-  .hero-rotate-word,
+  .hero-rotate-slide,
   .btn-sheen::after,
   .about-dev-photo::before,
   .about-dev-photo::after,
@@ -471,9 +521,8 @@
   .btn-star.is-starred .star-icon {
     animation: none !important;
   }
-  .eyebrow.is-shimmer,
-  .hero-rotate-word {
+  .eyebrow.is-shimmer {
     background: none;
-    color: var(--accent-ice);
+    color: var(--text-secondary);
   }
 }
