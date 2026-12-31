@@ -50,7 +50,7 @@ export default function HeroSection({ lang = 'tr', t, totalApps, onNavigate }) {
   }, []);
 
   const handleMouseMove = (e) => {
-    if (window.innerWidth < 980) return;
+    if (window.innerWidth < 960) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const el = wrapRef.current;
     if (!el) return;
@@ -59,7 +59,7 @@ export default function HeroSection({ lang = 'tr', t, totalApps, onNavigate }) {
     const relY = (e.clientY - rect.top) / rect.height - 0.5;
     if (rafRef.current !== null) window.cancelAnimationFrame(rafRef.current);
     rafRef.current = window.requestAnimationFrame(() => {
-      el.style.transform = `perspective(1100px) rotateY(${(relX * 5).toFixed(2)}deg) rotateX(${(relY * -4).toFixed(2)}deg)`;
+      el.style.transform = `perspective(1100px) rotateY(${(relX * 7).toFixed(2)}deg) rotateX(${(relY * -6).toFixed(2)}deg)`;
       rafRef.current = null;
     });
   };
@@ -146,7 +146,7 @@ export default function HeroSection({ lang = 'tr', t, totalApps, onNavigate }) {
 
           <div
             ref={wrapRef}
-            className="hero-preview-wrap motion-rise motion-delay-2"
+            className="hero-preview-wrap"
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
           >

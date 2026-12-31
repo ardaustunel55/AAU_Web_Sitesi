@@ -106,6 +106,13 @@
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+/* Subtle 3D tilt responsiveness on the Hero CMD simulator */
+.hero-preview-wrap {
+  will-change: transform;
+  transform-style: preserve-3d;
+  transition: transform 0.16s ease-out;
+}
+
 /* #14 Subtle Shimmer Text on Eyebrow Badges (clean white tone) */
 @keyframes shimmerSlide {
   0% { background-position: 200% 0; }
