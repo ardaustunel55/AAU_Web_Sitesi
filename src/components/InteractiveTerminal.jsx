@@ -23,26 +23,26 @@ const MENU_COLUMNS = [
   {
     key: 'install',
     color: 'green',
-    title: { tr: 'KURULUM & SISTEM', en: 'SETUP & SYSTEM' },
+    title: { tr: 'KURULUM & SİSTEM', en: 'SETUP & SYSTEM' },
     items: [
-      { id: '1', label: { tr: 'Uygulama Kurulum', en: 'App Installer' }, interactive: true },
-      { id: '2', label: { tr: 'Program Yonetimi', en: 'Program Manager' } },
-      { id: '3', label: { tr: 'Windows Yonetimi', en: 'Windows Manager' } },
-      { id: '4', label: { tr: 'Donanim & Sistem', en: 'Hardware & System' } },
-      { id: '5', label: { tr: 'Sistem Temizligi', en: 'System Cleanup' }, interactive: true },
-      { id: '6', label: { tr: 'Sistem Guncellemeleri', en: 'System Updates' } },
+      { id: '1', label: { tr: 'Uygulama Kurulumu', en: 'App Installer' }, interactive: true },
+      { id: '2', label: { tr: 'Program Yönetimi', en: 'Program Manager' } },
+      { id: '3', label: { tr: 'Windows Yönetimi', en: 'Windows Manager' } },
+      { id: '4', label: { tr: 'Donanım & Sistem', en: 'Hardware & System' } },
+      { id: '5', label: { tr: 'Sistem Temizliği', en: 'System Cleanup' }, interactive: true },
+      { id: '6', label: { tr: 'Sistem Güncellemeleri', en: 'System Updates' } },
     ],
   },
   {
     key: 'tools',
     color: 'amber',
-    title: { tr: 'ARACLAR & AG', en: 'TOOLS & NETWORK' },
+    title: { tr: 'ARAÇLAR & AĞ', en: 'TOOLS & NETWORK' },
     items: [
-      { id: '7', label: { tr: 'Hizli Araclar', en: 'Quick Tools' } },
-      { id: '8', label: { tr: 'Ag Araclari', en: 'Network Tools' } },
-      { id: '9', label: { tr: 'Surucu Yonetimi', en: 'Driver Manager' } },
+      { id: '7', label: { tr: 'Hızlı Araçlar', en: 'Quick Tools' } },
+      { id: '8', label: { tr: 'Ağ Araçları', en: 'Network Tools' } },
+      { id: '9', label: { tr: 'Sürücü Yönetimi', en: 'Driver Manager' } },
       { id: '10', label: { tr: 'Yedekleme & Kurtarma', en: 'Backup & Restore' } },
-      { id: '11', label: { tr: 'Guvenlik Merkezi', en: 'Security Center' } },
+      { id: '11', label: { tr: 'Güvenlik Merkezi', en: 'Security Center' } },
       { id: '12', label: { tr: 'Performans Optimiz.', en: 'Performance Opt.' } },
     ],
   },
@@ -51,44 +51,44 @@ const MENU_COLUMNS = [
     color: 'purple',
     title: { tr: 'ONARIM & AYARLAR', en: 'REPAIR & SETTINGS' },
     items: [
-      { id: '13', label: { tr: 'Kullanici Yonetimi', en: 'User Manager' } },
-      { id: '14', label: { tr: 'Tani ve Onarim', en: 'Diagnostics' } },
-      { id: '15', label: { tr: 'Depolama Yonetimi', en: 'Storage Manager' } },
-      { id: '16', label: { tr: 'Kisisellestirme', en: 'Personalization' } },
-      { id: '17', label: { tr: 'Islem Gecmisi', en: 'Activity History' } },
+      { id: '13', label: { tr: 'Kullanıcı Yönetimi', en: 'User Manager' } },
+      { id: '14', label: { tr: 'Tanı ve Onarım', en: 'Diagnostics' } },
+      { id: '15', label: { tr: 'Depolama Yönetimi', en: 'Storage Manager' } },
+      { id: '16', label: { tr: 'Kişiselleştirme', en: 'Personalization' } },
+      { id: '17', label: { tr: 'İşlem Geçmişi', en: 'Activity History' } },
       { id: '18', label: { tr: 'Ayarlar', en: 'Settings' } },
     ],
   },
 ];
 
 const DEBLOAT_OPTIONS = [
-  { id: 'telemetry', tr: 'Windows Telemetri & Tanilama verilerini kapat', en: 'Disable Windows Telemetry & Diagnostics' },
-  { id: 'ads', tr: 'Baslat menusu reklam ve onerilerini kaldir', en: 'Remove Start Menu ads & suggestions' },
-  { id: 'copilot', tr: 'Copilot arka plan sureclerini devre disi birak', en: 'Disable Copilot background services' },
-  { id: 'apps', tr: 'Gereksiz yerlesik uygulamalari temizle', en: 'Remove unused built-in apps' },
+  { id: 'telemetry', tr: 'Windows telemetri ve tanılama verilerini kapat', en: 'Disable Windows Telemetry & Diagnostics' },
+  { id: 'ads', tr: 'Başlat menüsü reklam ve önerilerini kaldır', en: 'Remove Start Menu ads & suggestions' },
+  { id: 'copilot', tr: 'Copilot arka plan süreçlerini devre dışı bırak', en: 'Disable Copilot background services' },
+  { id: 'apps', tr: 'Gereksiz yerleşik uygulamaları temizle', en: 'Remove unused built-in apps' },
 ];
 
 const WIZARD_STEPS = [
-  { tr: 'Sistem geri yukleme noktasi olusturuluyor...', en: 'Creating system restore point...' },
-  { tr: 'Gizlilik ve debloat ayarlari uygulaniyor...', en: 'Applying privacy & debloat settings...' },
-  { tr: 'Arayuz konfor ayarlari duzenleniyor...', en: 'Configuring UI comfort tweaks...' },
-  { tr: 'Nihai performans guc plani aktif ediliyor...', en: 'Activating ultimate power plan...' },
-  { tr: 'Secili profil uygulamalari kuruluyor...', en: 'Installing selected profile apps...' },
+  { tr: 'Sistem geri yükleme noktası oluşturuluyor...', en: 'Creating system restore point...' },
+  { tr: 'Gizlilik ve debloat ayarları uygulanıyor...', en: 'Applying privacy & debloat settings...' },
+  { tr: 'Arayüz konfor ayarları düzenleniyor...', en: 'Configuring UI comfort tweaks...' },
+  { tr: 'Nihai performans güç planı etkinleştiriliyor...', en: 'Activating ultimate power plan...' },
+  { tr: 'Seçili profil uygulamaları kuruluyor...', en: 'Installing selected profile apps...' },
 ];
 
 const CLEANUP_ITEMS = [
   { path: '%TEMP%\\*', size: '412 MB' },
   { path: 'C:\\Windows\\Temp\\*', size: '186 MB' },
   { path: 'SoftwareDistribution\\Download', size: '1.24 GB' },
-  { path: 'WinGet & Tarayici Onbellegi', size: '318 MB' },
+  { path: 'WinGet & Tarayıcı Önbelleği', size: '318 MB' },
 ];
 
 const MODULE_SIMULATIONS = {
   '2': {
     tr: [
-      'Kurulu programlar ve kayit defteri listeleniyor...',
-      'Artik dosya/regedit kayitlari tarandi (14 bulundu)',
-      'Toplu kaldirma kuyrugu hazir (Demo)',
+      'Kurulu programlar ve kayıt defteri listeleniyor...',
+      'Artık dosya ve kayıt defteri girdileri tarandı (14 bulundu)',
+      'Toplu kaldırma kuyruğu hazır (Demo)',
     ],
     en: [
       'Listing installed programs & registry entries...',
@@ -98,9 +98,9 @@ const MODULE_SIMULATIONS = {
   },
   '3': {
     tr: [
-      'Windows servisleri ve baslangic ogeleri okunuyor...',
-      'Gereksiz baslangic kaydi tespit edildi (4 adet)',
-      'Gorev yoneticisi & servis optimizasyonu hazir',
+      'Windows servisleri ve başlangıç öğeleri okunuyor...',
+      'Gereksiz başlangıç kaydı tespit edildi (4 adet)',
+      'Görev yöneticisi ve servis optimizasyonu hazır',
     ],
     en: [
       'Reading Windows services & startup items...',
@@ -111,8 +111,8 @@ const MODULE_SIMULATIONS = {
   '4': {
     tr: [
       'CPU: Intel Core i7 / AMD Ryzen • 64-bit',
-      'RAM: 16 GB DDR4/DDR5 • Durum: Saglikli',
-      'GPU & Anakart BIOS bilgisi okundu (Demo)',
+      'RAM: 16 GB DDR4/DDR5 • Durum: Sağlıklı',
+      'GPU ve anakart BIOS bilgisi okundu (Demo)',
     ],
     en: [
       'CPU: Intel Core i7 / AMD Ryzen • 64-bit',
@@ -122,9 +122,9 @@ const MODULE_SIMULATIONS = {
   },
   '6': {
     tr: [
-      'WinGet kaynaklari guncelleniyor...',
-      '3 uygulama icin yeni surum bulundu',
-      'Windows Update kontrolu tamamlandi (Demo)',
+      'WinGet kaynakları güncelleniyor...',
+      '3 uygulama için yeni sürüm bulundu',
+      'Windows Update kontrolü tamamlandı (Demo)',
     ],
     en: [
       'Refreshing WinGet package sources...',
@@ -134,9 +134,9 @@ const MODULE_SIMULATIONS = {
   },
   '7': {
     tr: [
-      'Hizli arac kutusu yukleniyor (CMD, Regedit, Disk)...',
-      'Hosts dosyasi ve DNS kisayollari hazirlandi',
-      'Tek tikla yonetici kisayollari aktif (Demo)',
+      'Hızlı araç kutusu yükleniyor (CMD, Regedit, Disk)...',
+      'Hosts dosyası ve DNS kısayolları hazırlandı',
+      'Tek tıkla yönetici kısayolları hazır (Demo)',
     ],
     en: [
       'Loading quick toolbox (CMD, Regedit, Disk)...',
@@ -146,9 +146,9 @@ const MODULE_SIMULATIONS = {
   },
   '8': {
     tr: [
-      'ipconfig /flushdns & Winsock kontrol ediliyor...',
-      'DNS gecikmesi olculdu: 14 ms (Cloudflare 1.1.1.1)',
-      'Ag adaptoru sifirlama ve hiz testi hazir (Demo)',
+      'ipconfig /flushdns ve Winsock kontrol ediliyor...',
+      'DNS gecikmesi ölçüldü: 14 ms (Cloudflare 1.1.1.1)',
+      'Ağ bağdaştırıcısı sıfırlama ve hız testi hazır (Demo)',
     ],
     en: [
       'Checking ipconfig /flushdns & Winsock...',
@@ -158,9 +158,9 @@ const MODULE_SIMULATIONS = {
   },
   '9': {
     tr: [
-      'Mevcut GPU & chipset suruculeri taraniyor...',
-      'NVIDIA / AMD / Intel resmi kaynaklari eslestirildi',
-      'Surucu yedekleme & guncelleme yardimcisi hazir',
+      'Mevcut GPU ve yonga seti sürücüleri taranıyor...',
+      'NVIDIA / AMD / Intel resmi kaynakları eşleştirildi',
+      'Sürücü yedekleme ve güncelleme yardımcısı hazır',
     ],
     en: [
       'Scanning current GPU & chipset drivers...',
@@ -170,9 +170,9 @@ const MODULE_SIMULATIONS = {
   },
   '10': {
     tr: [
-      'Sistem geri yukleme noktasi kontrol ediliyor...',
-      'Kritik klasor ve profil yedek listesi olusturuldu',
-      'Guvenli yedekleme & kurtarma hazir (Demo)',
+      'Sistem geri yükleme noktası kontrol ediliyor...',
+      'Kritik klasör ve profil yedek listesi oluşturuldu',
+      'Güvenli yedekleme ve kurtarma hazır (Demo)',
     ],
     en: [
       'Checking system restore points...',
@@ -182,9 +182,9 @@ const MODULE_SIMULATIONS = {
   },
   '11': {
     tr: [
-      'Windows Defender gercek zamanli koruma: AKTIF',
-      'Guvenlik duvari profilleri (Domain/Public): OK',
-      'Dislama yoneticisi ve hizli tarama hazir (Demo)',
+      'Windows Defender gerçek zamanlı koruma: AKTİF',
+      'Güvenlik duvarı profilleri (Domain/Public): OK',
+      'Dışlama yöneticisi ve hızlı tarama hazır (Demo)',
     ],
     en: [
       'Windows Defender real-time protection: ACTIVE',
@@ -194,9 +194,9 @@ const MODULE_SIMULATIONS = {
   },
   '12': {
     tr: [
-      'Guc plani: Dengeli → Nihai Performans hazir',
-      'Oyun modu & donanim hizlandirma kontrol edildi',
-      'Arka plan bellek optimizasyonu hazir (Demo)',
+      'Güç planı: Dengeli → Nihai Performans hazır',
+      'Oyun modu ve donanım hızlandırma kontrol edildi',
+      'Arka plan bellek optimizasyonu hazır (Demo)',
     ],
     en: [
       'Power plan: Balanced → Ultimate Performance ready',
@@ -206,9 +206,9 @@ const MODULE_SIMULATIONS = {
   },
   '13': {
     tr: [
-      'Yerel kullanici hesaplari ve yetkiler okunuyor...',
-      'Yonetici (Admin) grup uyelikleri listelendi',
-      'Hesap yonetimi ve sifre politikasi hazir (Demo)',
+      'Yerel kullanıcı hesapları ve yetkiler okunuyor...',
+      'Yönetici (Admin) grup üyelikleri listelendi',
+      'Hesap yönetimi ve parola politikası hazır (Demo)',
     ],
     en: [
       'Reading local user accounts & permissions...',
@@ -218,9 +218,9 @@ const MODULE_SIMULATIONS = {
   },
   '14': {
     tr: [
-      'SFC /scannow sistem dosyasi kontrolu (Onizleme)...',
-      'DISM bilesen deposu durumu: SAGLIKLI',
-      'Hata gunlugu & onarim araclari hazir (Demo)',
+      'SFC /scannow sistem dosyası kontrolü (Önizleme)...',
+      'DISM bileşen deposu durumu: SAĞLIKLI',
+      'Hata günlüğü ve onarım araçları hazır (Demo)',
     ],
     en: [
       'SFC /scannow system file check (Preview)...',
@@ -230,9 +230,9 @@ const MODULE_SIMULATIONS = {
   },
   '15': {
     tr: [
-      'Disk C: SSD • Bos alan analiz ediliyor...',
-      'Buyuk klasorler ve geri donusum kutusu tarandi',
-      'TRIM ve disk saglik raporu hazir (Demo)',
+      'Disk C: SSD • Boş alan analiz ediliyor...',
+      'Büyük klasörler ve geri dönüşüm kutusu tarandı',
+      'TRIM ve disk sağlık raporu hazır (Demo)',
     ],
     en: [
       'Disk C: SSD • Analyzing free space...',
@@ -242,9 +242,9 @@ const MODULE_SIMULATIONS = {
   },
   '16': {
     tr: [
-      'Karanlik tema, dosya uzantilari & gizli dosyalar...',
-      'Klasik sag tik menusu & gorev cubugu ayarlari',
-      'Windows gorunum ozellestirme hazir (Demo)',
+      'Karanlık tema, dosya uzantıları ve gizli dosyalar...',
+      'Klasik sağ tık menüsü ve görev çubuğu ayarları',
+      'Windows görünüm özelleştirme hazır (Demo)',
     ],
     en: [
       'Dark theme, file extensions & hidden files...',
@@ -254,9 +254,9 @@ const MODULE_SIMULATIONS = {
   },
   '17': {
     tr: [
-      'logs/ ve reports/ klasorleri okunuyor...',
-      'Son kurulum oturumu: 18/18 uygulama basarili',
-      'Detayli islem raporu goruntuleme hazir (Demo)',
+      'logs/ ve reports/ klasörleri okunuyor...',
+      'Son kurulum oturumu: 18/18 uygulama başarılı',
+      'Detaylı işlem raporu görüntüleme hazır (Demo)',
     ],
     en: [
       'Reading logs/ and reports/ directories...',
@@ -266,9 +266,9 @@ const MODULE_SIMULATIONS = {
   },
   '18': {
     tr: [
-      'Otomatik guncelleme & katalog kaynagi kontrol...',
-      'Dil, tema ve yedekleme yolu ayarlari yuklendi',
-      'Yonetici paneli (13 arac) erisime hazir (Demo)',
+      'Otomatik güncelleme ve katalog kaynağı kontrol ediliyor...',
+      'Dil, tema ve yedekleme yolu ayarları yüklendi',
+      'Yönetici paneli (13 araç) erişime hazır (Demo)',
     ],
     en: [
       'Checking auto-update & catalog source...',
@@ -278,9 +278,9 @@ const MODULE_SIMULATIONS = {
   },
   '19': {
     tr: [
-      'Windows lisans durumu sorgulaniyor...',
-      'Office surum bilgisi kontrol edildi (Onizleme)',
-      'Lisans yonetim rehberi ve durum kontrolu hazir',
+      'Windows lisans durumu sorgulanıyor...',
+      'Office sürüm bilgisi kontrol edildi (Önizleme)',
+      'Lisans yönetim rehberi ve durum kontrolü hazır',
     ],
     en: [
       'Querying Windows license status...',
@@ -290,13 +290,13 @@ const MODULE_SIMULATIONS = {
   },
   '20': {
     tr: [
-      'AAU Kurulum Asistani v2.0.0 • MIT Lisansi',
-      'Gelistirici: Ali Arda Ustunel (Acik Kaynak)',
-      'GitHub deposu ve dokumantasyon bagli (Demo)',
+      'AAU Kurulum Asistanı v2.0.0 • MIT Lisansı',
+      'Geliştirici: Ali Arda Üstünel (Açık Kaynak)',
+      'GitHub deposu ve dokümantasyon bağlı (Demo)',
     ],
     en: [
       'AAU Setup Assistant v2.0.0 • MIT License',
-      'Developer: Ali Arda Ustunel (Open Source)',
+      'Developer: Ali Arda Üstünel (Open Source)',
       'GitHub repo & documentation linked (Demo)',
     ],
   },
@@ -358,7 +358,7 @@ function InteractiveTerminal({ lang = 'tr' }) {
       document.body.removeChild(textarea);
     }
     setCopied(true);
-    showToast(isTr ? 'PowerShell komutu kopyalandi!' : 'PowerShell command copied!');
+    showToast(isTr ? 'PowerShell komutu kopyalandı!' : 'PowerShell command copied!');
     const id = setTimeout(() => setCopied(false), 2000);
     timersRef.current.push(id);
   };
@@ -409,7 +409,7 @@ function InteractiveTerminal({ lang = 'tr' }) {
         {
           type: 'done',
           text: isTr
-            ? '[TAMAMLANDI] Demo bitti — gercek kurulum icin komutu calistirin.'
+            ? '[TAMAMLANDI] Demo bitti — gerçek kurulum için komutu çalıştırın.'
             : '[DONE] Demo finished — run the command below for real setup.',
         },
       ]);
@@ -424,7 +424,7 @@ function InteractiveTerminal({ lang = 'tr' }) {
     setLogs([
       {
         type: 'info',
-        text: isTr ? '[SIHIRBAZ] Format Sonrasi Sihirbazi baslatildi' : '[WIZARD] Post-Format Wizard started',
+        text: isTr ? '[SİHİRBAZ] Format Sonrası Sihirbazı başlatıldı' : '[WIZARD] Post-Format Wizard started',
       },
     ]);
     setProgress(0);
@@ -444,7 +444,7 @@ function InteractiveTerminal({ lang = 'tr' }) {
         ...prev,
         {
           type: 'done',
-          text: isTr ? '[TAMAMLANDI] Bilgisayariniz hazir! (Demo)' : '[DONE] Your PC is ready! (Demo)',
+          text: isTr ? '[TAMAMLANDI] Bilgisayarınız hazır! (Demo)' : '[DONE] Your PC is ready! (Demo)',
         },
       ]);
       triggerConfetti();
@@ -457,7 +457,7 @@ function InteractiveTerminal({ lang = 'tr' }) {
     const chosen = DEBLOAT_OPTIONS.filter((o) => debloatChecks[o.id]);
     if (chosen.length === 0) {
       setShake(true);
-      setErrorMsg(isTr ? 'En az 1 secenek isaretleyin.' : 'Select at least 1 option.');
+      setErrorMsg(isTr ? 'En az 1 seçenek işaretleyin.' : 'Select at least 1 option.');
       const id = setTimeout(() => {
         setShake(false);
         setErrorMsg('');
@@ -469,7 +469,7 @@ function InteractiveTerminal({ lang = 'tr' }) {
     setLogs([
       {
         type: 'info',
-        text: isTr ? `[DEBLOAT] ${chosen.length} ayar uygulaniyor...` : `[DEBLOAT] Applying ${chosen.length} tweaks...`,
+        text: isTr ? `[DEBLOAT] ${chosen.length} ayar uygulanıyor...` : `[DEBLOAT] Applying ${chosen.length} tweaks...`,
       },
     ]);
     setProgress(0);
@@ -489,7 +489,7 @@ function InteractiveTerminal({ lang = 'tr' }) {
         ...prev,
         {
           type: 'done',
-          text: isTr ? '[TAMAMLANDI] Gizlilik optimizasyonu simule edildi!' : '[DONE] Privacy optimization simulated!',
+          text: isTr ? '[TAMAMLANDI] Gizlilik optimizasyonu simüle edildi!' : '[DONE] Privacy optimization simulated!',
         },
       ]);
       triggerConfetti();
@@ -503,7 +503,7 @@ function InteractiveTerminal({ lang = 'tr' }) {
     setLogs([
       {
         type: 'info',
-        text: isTr ? '[TEMIZLIK] Gecici dosyalar taraniyor...' : '[CLEANUP] Scanning temp files...',
+        text: isTr ? '[TEMİZLİK] Geçici dosyalar taranıyor...' : '[CLEANUP] Scanning temp files...',
       },
     ]);
     setProgress(0);
@@ -523,7 +523,7 @@ function InteractiveTerminal({ lang = 'tr' }) {
         ...prev,
         {
           type: 'done',
-          text: isTr ? '[TAMAMLANDI] Toplam 2.15 GB alan acildi! (Demo)' : '[DONE] Freed 2.15 GB! (Demo)',
+          text: isTr ? '[TAMAMLANDI] Toplam 2.15 GB alan açıldı! (Demo)' : '[DONE] Freed 2.15 GB! (Demo)',
         },
       ]);
       triggerConfetti();
@@ -536,8 +536,8 @@ function InteractiveTerminal({ lang = 'tr' }) {
     return [
       ...flat,
       { id: '19', label: { tr: 'Windows & Office Lisanslama', en: 'Windows & Office Licensing' } },
-      { id: '20', label: { tr: 'Hakkinda', en: 'About' } },
-      { id: '21', label: { tr: 'Format Sonrasi Sihirbazi', en: 'Post-Format Wizard' }, interactive: true },
+      { id: '20', label: { tr: 'Hakkında', en: 'About' } },
+      { id: '21', label: { tr: 'Format Sonrası Sihirbazı', en: 'Post-Format Wizard' }, interactive: true },
       { id: '22', label: { tr: 'Debloat & Gizlilik', en: 'Debloat & Privacy' }, interactive: true },
     ];
   }, []);
@@ -553,7 +553,7 @@ function InteractiveTerminal({ lang = 'tr' }) {
       {
         type: 'info',
         text: isTr
-          ? `[MODUL ${item.id}] "${item.label.tr}" simulasyonu baslatildi...`
+          ? `[MODÜL ${item.id}] "${item.label.tr}" simülasyonu başlatıldı...`
           : `[MODULE ${item.id}] Starting "${item.label.en}" simulation...`,
       },
     ]);
@@ -575,7 +575,7 @@ function InteractiveTerminal({ lang = 'tr' }) {
         {
           type: 'done',
           text: isTr
-            ? '[DEMO] Onizleme tamamlandi — tam surum icin asagidaki komutu indirin!'
+            ? '[DEMO] Önizleme tamamlandı — tam sürüm için aşağıdaki komutu indirin!'
             : '[DEMO] Preview complete — install the real app below for full access!',
         },
       ]);
@@ -625,7 +625,7 @@ function InteractiveTerminal({ lang = 'tr' }) {
 
     setShake(true);
     setErrorMsg(
-      isTr ? `Gecersiz secim: "${id}" (1-22 girin)` : `Invalid choice: "${id}" (enter 1-22)`
+      isTr ? `Geçersiz seçim: "${id}" (1-22 girin)` : `Invalid choice: "${id}" (enter 1-22)`
     );
     const tid = setTimeout(() => setShake(false), 400);
     timersRef.current.push(tid);
@@ -648,15 +648,15 @@ function InteractiveTerminal({ lang = 'tr' }) {
         </div>
         <span className="window-title term-window-title">
           <span className="term-live-dot" aria-hidden="true" />
-          AAU Kurulum Asistani — v{siteInfo.version}
+          AAU Kurulum Asistanı — v{siteInfo.version}
         </span>
         {view !== 'menu' ? (
           <button
             type="button"
             className="term-bar-btn"
             onClick={goMenu}
-            title={isTr ? 'Ana Menuye Don' : 'Back to Menu'}
-            aria-label={isTr ? 'Ana Menuye Don' : 'Back to Menu'}
+            title={isTr ? 'Ana Menüye Dön' : 'Back to Menu'}
+            aria-label={isTr ? 'Ana Menüye Dön' : 'Back to Menu'}
           >
             <RotateCcw size={12} aria-hidden="true" />
           </button>
@@ -709,7 +709,7 @@ function InteractiveTerminal({ lang = 'tr' }) {
   ██║  ██║██║  ██║╚██████╔╝
   ╚═╝  ╚═╝╚═╝  ╚═╝ ╚═════╝`}
           </pre>
-          <div className="term-ascii-sub">KURULUM ASISTANI - DEFENDER PROTOKOLU</div>
+          <div className="term-ascii-sub">KURULUM ASİSTANI - DEFENDER PROTOKOLÜ</div>
         </div>
 
         {/* System Status Line matching screenshot */}
@@ -718,12 +718,12 @@ function InteractiveTerminal({ lang = 'tr' }) {
             <b>USER:</b> AAU <i className="term-sep">|</i> <b>PC:</b> AAU-HP{' '}
             <i className="term-sep">|</i> <b>PS:</b> 5.1 <i className="term-sep">|</i>{' '}
             <b>ARCH:</b> 64 bit <i className="term-sep">|</i>{' '}
-            <b>YETKI:</b> <span className="term-green">[YONETICI (ELEVATED)]</span>
+            <b>YETKİ:</b> <span className="term-green">[YÖNETİCİ (ELEVATED)]</span>
           </div>
           <div>
             <b>CURRENT OS:</b> Microsoft Windows 11 Pro <i className="term-sep">|</i>{' '}
-            <b>SURUM:</b> <span className="term-cyan">v{siteInfo.version}</span>{' '}
-            <i className="term-sep">|</i> <span className="term-amber">DEFENDER PROTOKOLU</span>
+            <b>SÜRÜM:</b> <span className="term-cyan">v{siteInfo.version}</span>{' '}
+            <i className="term-sep">|</i> <span className="term-amber">DEFENDER PROTOKOLÜ</span>
           </div>
         </div>
 
@@ -732,7 +732,7 @@ function InteractiveTerminal({ lang = 'tr' }) {
           <div className="term-menu-view">
             <div className="term-section-label">
               {isTr
-                ? 'KULLANICI PANELI - KATEGORI VE ARAC SECIMI'
+                ? 'KULLANICI PANELİ - KATEGORİ VE ARAÇ SEÇİMİ'
                 : 'USER PANEL - CATEGORY AND TOOL SELECTION'}
             </div>
 
@@ -787,7 +787,7 @@ function InteractiveTerminal({ lang = 'tr' }) {
                   <span className="term-item-id">[21]</span>
                   <span className="term-sep-bar">|</span>
                   <span className="term-item-label">
-                    {isTr ? 'Format Sonrasi Sihirbazi' : 'Post-Format Wizard'}
+                    {isTr ? 'Format Sonrası Sihirbazı' : 'Post-Format Wizard'}
                   </span>
                 </button>
               </div>
@@ -802,7 +802,7 @@ function InteractiveTerminal({ lang = 'tr' }) {
                 >
                   <span className="term-item-id">[20]</span>
                   <span className="term-sep-bar">|</span>
-                  <span className="term-item-label">{isTr ? 'Hakkinda' : 'About'}</span>
+                  <span className="term-item-label">{isTr ? 'Hakkında' : 'About'}</span>
                 </button>
                 <button
                   type="button"
@@ -828,14 +828,14 @@ function InteractiveTerminal({ lang = 'tr' }) {
                 >
                   <span className="term-item-id">[ 0]</span>
                   <span className="term-sep-bar">|</span>
-                  <span className="term-item-label">{isTr ? 'Cikis [ESC]' : 'Exit [ESC]'}</span>
+                  <span className="term-item-label">{isTr ? 'Çıkış [ESC]' : 'Exit [ESC]'}</span>
                 </button>
               </div>
             </div>
 
             <form className="term-prompt-form" onSubmit={handlePromptSubmit}>
               <label htmlFor="term-prompt-input" className="term-prompt-label">
-                {isTr ? 'Seciminiz [1-22 | 0=Cikis]:' : 'Choice [1-22 | 0=Exit]:'}
+                {isTr ? 'Seçiminiz [1-22 | 0=Çıkış]:' : 'Choice [1-22 | 0=Exit]:'}
               </label>
               <input
                 ref={inputRef}
@@ -862,7 +862,7 @@ function InteractiveTerminal({ lang = 'tr' }) {
         {view === 'apps' && (
           <div className="term-sub-view">
             <div className="term-sub-header">
-              <span>[ 1 ] {isTr ? 'UYGULAMA KURULUM PROFILLERI' : 'APP INSTALL PROFILES'}</span>
+              <span>[ 1 ] {isTr ? 'UYGULAMA KURULUM PROFİLLERİ' : 'APP INSTALL PROFILES'}</span>
               <button type="button" className="term-back-link" onClick={goMenu}>
                 <X size={12} /> {isTr ? 'Geri' : 'Back'}
               </button>
@@ -893,7 +893,7 @@ function InteractiveTerminal({ lang = 'tr' }) {
         {view === 'debloat' && (
           <div className="term-sub-view">
             <div className="term-sub-header">
-              <span>[22] {isTr ? 'DEBLOAT & GIZLILIK MERKEZI' : 'DEBLOAT & PRIVACY'}</span>
+              <span>[22] {isTr ? 'DEBLOAT & GİZLİLİK MERKEZİ' : 'DEBLOAT & PRIVACY'}</span>
               <button type="button" className="term-back-link" onClick={goMenu}>
                 <X size={12} /> {isTr ? 'Geri' : 'Back'}
               </button>
@@ -919,7 +919,7 @@ function InteractiveTerminal({ lang = 'tr' }) {
             <div className="term-sub-actions">
               <button type="button" className="term-run-btn" onClick={runDebloatApply}>
                 <Play size={12} />
-                <span>{isTr ? 'Secilenleri Uygula (Demo)' : 'Apply Selected (Demo)'}</span>
+                <span>{isTr ? 'Seçilenleri Uygula (Demo)' : 'Apply Selected (Demo)'}</span>
               </button>
             </div>
           </div>
@@ -931,13 +931,13 @@ function InteractiveTerminal({ lang = 'tr' }) {
             <div className="term-sub-header">
               <span>
                 {view === 'wizard'
-                  ? `[21] ${isTr ? 'FORMAT SONRASI SIHIRBAZI' : 'POST-FORMAT WIZARD'}`
+                  ? `[21] ${isTr ? 'FORMAT SONRASI SİHİRBAZI' : 'POST-FORMAT WIZARD'}`
                   : view === 'cleanup'
-                    ? `[ 5] ${isTr ? 'SISTEM TEMIZLIGI' : 'SYSTEM CLEANUP'}`
+                    ? `[ 5] ${isTr ? 'SİSTEM TEMİZLİĞİ' : 'SYSTEM CLEANUP'}`
                     : selectedProfile?.name || 'AAU'}
               </span>
               <button type="button" className="term-back-link" onClick={goMenu}>
-                <RotateCcw size={11} /> {isTr ? 'Menu' : 'Menu'}
+                <RotateCcw size={11} /> {isTr ? 'Menü' : 'Menu'}
               </button>
             </div>
 
@@ -964,15 +964,15 @@ function InteractiveTerminal({ lang = 'tr' }) {
                   <span>
                     {copied
                       ? isTr
-                        ? 'Komut Kopyalandi!'
+                        ? 'Komut Kopyalandı!'
                         : 'Copied!'
                       : isTr
-                        ? "Gercegini PowerShell'de Kur"
+                        ? "Gerçeğini PowerShell'de Kur"
                         : 'Install via PowerShell'}
                   </span>
                 </button>
                 <button type="button" className="term-secondary-btn" onClick={goMenu}>
-                  {isTr ? 'Menuye Don' : 'Menu'}
+                  {isTr ? 'Menüye Dön' : 'Menu'}
                 </button>
               </div>
             )}
@@ -993,7 +993,7 @@ function InteractiveTerminal({ lang = 'tr' }) {
             </div>
             <p className="term-sub-desc">
               {isTr
-                ? `"${previewItem.label.tr}" modulu masaustu uygulamasinda tam olarak calisir. Tum 22 araca erismek icin asagidaki komutu PowerShell'de calistirin.`
+                ? `"${previewItem.label.tr}" modülü masaüstü uygulamasında tam olarak çalışır. Tüm 22 araca erişmek için aşağıdaki komutu PowerShell'de çalıştırın.`
                 : `The "${previewItem.label.en}" module runs natively in the desktop app. Run the command below in PowerShell to access all 22 tools.`}
             </p>
             <div className="term-done-cta">
@@ -1002,7 +1002,7 @@ function InteractiveTerminal({ lang = 'tr' }) {
                 <span>
                   {copied
                     ? isTr
-                      ? 'Komut Kopyalandi!'
+                      ? 'Komut Kopyalandı!'
                       : 'Copied!'
                     : isTr
                       ? 'Kurulum Komutunu Kopyala'
@@ -1010,7 +1010,7 @@ function InteractiveTerminal({ lang = 'tr' }) {
                 </span>
               </button>
               <button type="button" className="term-secondary-btn" onClick={goMenu}>
-                {isTr ? 'Menuye Don' : 'Back to Menu'}
+                {isTr ? 'Menüye Dön' : 'Back to Menu'}
               </button>
             </div>
           </div>
@@ -1029,7 +1029,7 @@ function InteractiveTerminal({ lang = 'tr' }) {
           onClick={handleCopyCommand}
         >
           {copied ? <Check size={12} aria-hidden="true" /> : <Copy size={12} aria-hidden="true" />}
-          <span>{copied ? (isTr ? 'Kopyalandi' : 'Copied') : isTr ? 'Kopyala' : 'Copy'}</span>
+          <span>{copied ? (isTr ? 'Kopyalandı' : 'Copied') : isTr ? 'Kopyala' : 'Copy'}</span>
         </button>
       </div>
     </div>
