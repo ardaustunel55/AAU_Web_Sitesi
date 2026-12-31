@@ -1,5 +1,5 @@
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
-import { Check, Copy, Download, Play, RotateCcw, Terminal, X } from 'lucide-react';
+import { Check, Copy, Download, Play, RotateCcw, X } from 'lucide-react';
 import profilesData from '../data/profiles.json';
 import siteInfo from '../data/site-info.json';
 import './InteractiveTerminal.css';
@@ -1015,22 +1015,6 @@ function InteractiveTerminal({ lang = 'tr' }) {
             </div>
           </div>
         )}
-      </div>
-
-      {/* Bottom copy bar */}
-      <div className="term-footer-bar">
-        <div className="term-footer-cmd" title={siteInfo.installCommand}>
-          <Terminal size={13} aria-hidden="true" />
-          <code>irm .../Start-AAU.ps1 | iex</code>
-        </div>
-        <button
-          type="button"
-          className={`term-footer-copy ${copied ? 'is-copied' : ''}`}
-          onClick={handleCopyCommand}
-        >
-          {copied ? <Check size={12} aria-hidden="true" /> : <Copy size={12} aria-hidden="true" />}
-          <span>{copied ? (isTr ? 'Kopyalandı' : 'Copied') : isTr ? 'Kopyala' : 'Copy'}</span>
-        </button>
       </div>
     </div>
   );

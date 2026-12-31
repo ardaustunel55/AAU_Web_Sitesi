@@ -89,8 +89,8 @@ export default function HeroSection({ lang = 'tr', t, totalApps, onNavigate }) {
             <InteractiveTerminal lang={lang} />
             <p className="hero-preview-caption">
               {lang === 'tr'
-                ? 'Gerçek arayüzün etkileşimli simülasyonu — menüye tıklayın veya [1], [5], [21], [22] yazıp deneyin.'
-                : 'Interactive simulation of the real UI — click a menu item or type [1], [5], [21], [22] to try it.'}
+                ? 'Gerçek arayüzün etkileşimli simülasyonu — menüye tıklayın veya 1–22 yazıp deneyin.'
+                : 'Interactive simulation of the real UI — click a menu item or type 1–22 to try it.'}
             </p>
           </div>
         </div>
