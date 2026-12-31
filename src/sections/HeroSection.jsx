@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { ArrowRight, Github } from 'lucide-react';
 import InteractiveTerminal from '../components/InteractiveTerminal';
 import siteInfo from '../data/site-info.json';
@@ -6,19 +6,36 @@ import statsData from '../data/statistics.json';
 import { sanitizeExternalUrl } from '../utils/urlSecurity';
 
 export default function HeroSection({ lang = 'tr', t, totalApps, onNavigate }) {
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const wrapRef = useRef(null);
+  const rafRef = useRef(null);
+
+  useEffect(() => () => {
+    if (rafRef.current !== null) window.cancelAnimationFrame(rafRef.current);
+  }, []);
 
   const handleMouseMove = (e) => {
     if (window.innerWidth < 980) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const rect = e.currentTarget.getBoundingClientRect();
+    const el = wrapRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
     const relX = (e.clientX - rect.left) / rect.width - 0.5;
     const relY = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ x: relX * 8, y: relY * -6 });
+    if (rafRef.current !== null) window.cancelAnimationFrame(rafRef.current);
+    rafRef.current = window.requestAnimationFrame(() => {
+      el.style.transform = `perspective(1100px) rotateY(${(relX * 5).toFixed(2)}deg) rotateX(${(relY * -4).toFixed(2)}deg)`;
+      rafRef.current = null;
+    });
   };
 
   const handleMouseLeave = () => {
-    setTilt({ x: 0, y: 0 });
+    if (rafRef.current !== null) {
+      window.cancelAnimationFrame(rafRef.current);
+      rafRef.current = null;
+    }
+    if (wrapRef.current) {
+      wrapRef.current.style.transform = 'perspective(1100px) rotateY(0deg) rotateX(0deg)';
+    }
   };
 
   return (
@@ -64,12 +81,10 @@ export default function HeroSection({ lang = 'tr', t, totalApps, onNavigate }) {
           </div>
 
           <div
+            ref={wrapRef}
             className="hero-preview-wrap"
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
-            style={{
-              transform: `perspective(1100px) rotateY(${tilt.x}deg) rotateX(${tilt.y}deg)`,
-            }}
           >
             <InteractiveTerminal lang={lang} />
             <p className="hero-preview-caption">
