@@ -283,5 +283,5 @@ Projeyi faydalı bulduysanız destek olmak için:
   <br/>
   <strong>AAU Kurulum Asistanı — Resmi Web Sitesi</strong><br/>
   <em>Kurulumu düşünme — AAU düşünsün.</em><br/><br/>
-  <sub>© 2026 Ali Arda Üstünel — Tüm hakları saklıdır.</sub>
+  <sub>© 2027 Ali Arda Üstünel — Tüm hakları saklıdır.</sub>
 </p>
